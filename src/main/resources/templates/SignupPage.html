@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S&R Membership Shopping | Sign Up</title>
+
+    <style>
+        :root {
+            --sr-red: #c8102e;
+            --sr-blue: #003f7d;
+            --sr-yellow: #ffc72c;
+            --dark: #1f2933;
+            --muted: #64748b;
+            --light: #f5f7fb;
+            --white: #ffffff;
+            --border: #e5e7eb;
+            --success: #15803d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                linear-gradient(120deg, rgba(0, 63, 125, 0.94), rgba(200, 16, 46, 0.88)),
+                radial-gradient(circle at 82% 15%, rgba(255, 199, 44, 0.75), transparent 25%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .top-strip {
+            background: var(--sr-blue);
+            color: white;
+            padding: 9px 7%;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header {
+            background: white;
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-badge {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--sr-red), #9f1239);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 24px;
+            border-bottom: 6px solid var(--sr-yellow);
+        }
+
+        .logo-text h1 {
+            font-size: 21px;
+            color: var(--sr-blue);
+            line-height: 1;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .header-link {
+            color: var(--sr-blue);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .signup-wrapper {
+            padding: 46px 7%;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .signup-info {
+            color: white;
+            padding-top: 30px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--sr-yellow);
+            color: #111827;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 900;
+            margin-bottom: 18px;
+        }
+
+        .signup-info h2 {
+            font-size: 48px;
+            line-height: 1.05;
+            margin-bottom: 18px;
+        }
+
+        .signup-info p {
+            font-size: 17px;
+            line-height: 1.7;
+            opacity: 0.95;
+            margin-bottom: 26px;
+        }
+
+        .benefits {
+            display: grid;
+            gap: 14px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .check {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--sr-yellow);
+            color: #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .membership-card-preview {
+            margin-top: 34px;
+            width: 340px;
+            max-width: 100%;
+            height: 210px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: white;
+            padding: 26px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.28);
+            border-bottom: 8px solid var(--sr-yellow);
+        }
+
+        .membership-card-preview h3 {
+            font-size: 30px;
+            margin-bottom: 34px;
+        }
+
+        .membership-card-preview p {
+            font-size: 13px;
+            opacity: 0.85;
+            margin-bottom: 8px;
+        }
+
+        .membership-card-preview strong {
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+        .signup-card {
+            background: white;
+            border-radius: 20px;
+            padding: 34px;
+            box-shadow: 0 24px 50px rgba(15, 23, 42, 0.22);
+            border: 1px solid rgba(255,255,255,0.4);
+            width: 100%;
+        }
+
+        .signup-card h3 {
+            font-size: 28px;
+            color: var(--sr-blue);
+            margin-bottom: 8px;
+        }
+
+        .subtext {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 26px;
+            line-height: 1.5;
+        }
+
+        .form-section-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--sr-red);
+            margin: 24px 0 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 7px;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            height: 48px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 0 14px;
+            font-size: 14px;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: var(--sr-blue);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 63, 125, 0.12);
+        }
+
+        .password-row {
+            position: relative;
+        }
+
+        .show-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: var(--sr-blue);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .membership-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .membership-option {
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #f8fafc;
+        }
+
+        .membership-option.active {
+            border-color: var(--sr-red);
+            background: #fff5f5;
+        }
+
+        .membership-option h4 {
+            font-size: 16px;
+            color: var(--sr-blue);
+            margin-bottom: 6px;
+        }
+
+        .membership-option p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .membership-option strong {
+            display: block;
+            margin-top: 10px;
+            color: var(--sr-red);
+            font-size: 18px;
+        }
+
+        .terms-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin: 18px 0 22px;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .terms-row input {
+            margin-top: 3px;
+        }
+
+        .terms-row a {
+            color: var(--sr-red);
+            font-weight: 800;
+        }
+
+        .signup-btn {
+            width: 100%;
+            height: 52px;
+            background: var(--sr-red);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .signup-btn:hover {
+            background: #a80d25;
+        }
+
+        .login-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .login-note a {
+            color: var(--sr-blue);
+            font-weight: 900;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            font-size: 12px;
+            padding: 16px;
+        }
+
+        @media (max-width: 1000px) {
+            .signup-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .signup-info {
+                text-align: center;
+                padding-top: 0;
+            }
+
+            .benefits {
+                max-width: 480px;
+                margin: 0 auto;
+                text-align: left;
+            }
+
+            .membership-card-preview {
+                margin: 34px auto 0;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .top-strip {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .signup-info h2 {
+                font-size: 34px;
+            }
+
+            .signup-card {
+                padding: 24px;
+            }
+
+            .form-grid,
+            .membership-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-strip">
+        <span>S&R Membership Shopping</span>
+        <span>Warehouse deals, groceries, prepared foods, and member-exclusive offers</span>
+    </div>
+
+    <header class="header">
+        <a href="/" class="logo">
+            <div class="logo-badge">S&R</div>
+            <div class="logo-text">
+                <h1>S&R Shopping</h1>
+                <p>MEMBERSHIP WAREHOUSE</p>
+            </div>
+        </a>
+
+        <div class="header-links">
+            <a href="/" class="header-link">← Home</a>
+            <a href="/login" class="header-link">Login</a>
+        </div>
+    </header>
+
+    <main class="signup-wrapper">
+
+        <section class="signup-info">
+            <span class="badge">CREATE YOUR MEMBERSHIP ACCOUNT</span>
+
+            <h2>Join S&R and start shopping warehouse deals.</h2>
+
+            <p>
+                Create a membership account to access exclusive warehouse-style offers,
+                bulk grocery savings, prepared food ordering, S&R Pizza favorites, and member-only promotions.
+            </p>
+
+            <div class="benefits">
+                <div class="benefit-item">
+                    <span class="check">✓</span>
+                    Access member-only prices and warehouse promotions
+                </div>
+
+                <div class="benefit-item">
+                    <span class="check">✓</span>
+                    Buy groceries, bakery items, beverages, and household goods
+                </div>
+
+                <div class="benefit-item">
+                    <span class="check">✓</span>
+                    Order prepared foods and S&R-style pizza
+                </div>
+
+                <div class="benefit-item">
+                    <span class="check">✓</span>
+                    Manage your membership profile and renewal
+                </div>
+            </div>
+
+            <div class="membership-card-preview">
+                <h3>S&R</h3>
+                <p>MEMBERSHIP CARD</p>
+                <strong>0000 9876 5432</strong>
+                <p style="margin-top: 22px;">NEW MEMBER</p>
+            </div>
+        </section>
+
+        <section class="signup-card">
+            <h3>Create Account</h3>
+            <p class="subtext">
+                Fill out your basic information to create your S&R membership account.
+            </p>
+
+            <form onsubmit="submitSignup(event)">
+
+                <div class="form-section-title">Personal Information</div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="firstName">First Name</label>
+                        <input type="text" id="firstName" class="form-input" placeholder="Enter first name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="lastName">Last Name</label>
+                        <input type="text" id="lastName" class="form-input" placeholder="Enter last name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input type="email" id="email" class="form-input" placeholder="member@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Mobile Number</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="+63 9XX XXX XXXX" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label class="form-label" for="address">Complete Address</label>
+                        <input type="text" id="address" class="form-input" placeholder="House No., Street, Barangay, City" required>
+                    </div>
+                </div>
+
+                <div class="form-section-title">Membership Type</div>
+
+                <div class="membership-options">
+                    <div class="membership-option active" id="goldOption" onclick="selectMembership('Gold')">
+                        <h4>Gold Membership</h4>
+                        <p>Best for personal and household shopping.</p>
+                        <strong>₱700 / year</strong>
+                    </div>
+
+                    <div class="membership-option" id="businessOption" onclick="selectMembership('Business')">
+                        <h4>Business Membership</h4>
+                        <p>Best for bulk buyers and business owners.</p>
+                        <strong>₱900 / year</strong>
+                    </div>
+                </div>
+
+                <input type="hidden" id="membershipType" value="Gold">
+
+                <div class="form-section-title">Login Credentials</div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <div class="password-row">
+                            <input type="password" id="password" class="form-input" placeholder="Create password" required>
+                            <button type="button" class="show-btn" onclick="togglePassword('password', this)">SHOW</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">Confirm Password</label>
+                        <div class="password-row">
+                            <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm password" required>
+                            <button type="button" class="show-btn" onclick="togglePassword('confirmPassword', this)">SHOW</button>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="terms-row">
+                    <input type="checkbox" id="terms" required>
+                    <span>
+                        I agree to the S&R Membership Terms and Conditions, Privacy Policy,
+                        and consent to the use of my information for account registration and membership services.
+                    </span>
+                </label>
+
+                <button type="submit" class="signup-btn">CREATE ACCOUNT</button>
+
+                <div class="login-note">
+                    Already have an account?
+                    <a href="/login">Login here</a>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 S&R Membership Shopping System. All rights reserved.
+    </footer>
+
+    <script>
+        function selectMembership(type) {
+            const goldOption = document.getElementById("goldOption");
+            const businessOption = document.getElementById("businessOption");
+            const membershipType = document.getElementById("membershipType");
+
+            membershipType.value = type;
+
+            if (type === "Gold") {
+                goldOption.classList.add("active");
+                businessOption.classList.remove("active");
+            } else {
+                businessOption.classList.add("active");
+                goldOption.classList.remove("active");
+            }
+        }
+
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+
+            if (input.type === "password") {
+                input.type = "text";
+                button.textContent = "HIDE";
+            } else {
+                input.type = "password";
+                button.textContent = "SHOW";
+            }
+        }
+
+        function submitSignup(event) {
+            event.preventDefault();
+
+            const firstName = document.getElementById("firstName").value.trim();
+            const lastName = document.getElementById("lastName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const address = document.getElementById("address").value.trim();
+            const membershipType = document.getElementById("membershipType").value;
+            const password = document.getElementById("password").value.trim();
+            const confirmPassword = document.getElementById("confirmPassword").value.trim();
+            const terms = document.getElementById("terms").checked;
+
+            if (!firstName || !lastName || !email || !phone || !address || !password || !confirmPassword) {
+                alert("Please complete all required fields.");
+                return;
+            }
+
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters.");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match.");
+                return;
+            }
+
+            if (!terms) {
+                alert("Please agree to the terms and conditions.");
+                return;
+            }
+
+            alert(
+                "Account registration submitted successfully.\n\n" +
+                "Name: " + firstName + " " + lastName + "\n" +
+                "Email: " + email + "\n" +
+                "Membership Type: " + membershipType
+            );
+
+            window.location.href = "/login";
+        }
+    </script>
+
+</body>
+</html>

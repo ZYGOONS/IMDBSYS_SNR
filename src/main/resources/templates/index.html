@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S&R Membership Shopping | Homepage</title>
+
+    <style>
+        :root {
+            --sr-red: #c8102e;
+            --sr-blue: #003f7d;
+            --sr-yellow: #ffc72c;
+            --dark: #1f2933;
+            --muted: #64748b;
+            --light: #f5f7fb;
+            --white: #ffffff;
+            --border: #e5e7eb;
+            --success: #15803d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .top-strip {
+            background: var(--sr-blue);
+            color: white;
+            font-size: 13px;
+            padding: 8px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main-header {
+            background: white;
+            padding: 16px 7%;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 190px;
+        }
+
+        .logo-badge {
+            width: 54px;
+            height: 54px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--sr-red), #9f1239);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 24px;
+            border-bottom: 6px solid var(--sr-yellow);
+        }
+
+        .logo-text h1 {
+            font-size: 19px;
+            color: var(--sr-blue);
+            line-height: 1;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 3px;
+            font-weight: 600;
+        }
+
+        .search-bar {
+            flex: 1;
+            display: flex;
+            height: 44px;
+            border: 2px solid var(--sr-blue);
+            border-radius: 6px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .search-bar select {
+            width: 150px;
+            border: none;
+            border-right: 1px solid var(--border);
+            padding: 0 12px;
+            background: #f8fafc;
+            outline: none;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 0 14px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-bar button {
+            width: 110px;
+            border: none;
+            background: var(--sr-red);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-link {
+            font-size: 13px;
+            color: var(--dark);
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .cart-btn {
+            background: var(--sr-yellow);
+            color: #111827;
+            padding: 11px 16px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            background: var(--sr-red);
+            color: white;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            min-height: 46px;
+            overflow-x: auto;
+        }
+
+        .nav-menu a {
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            opacity: 0.95;
+            cursor: pointer;
+        }
+
+        .nav-menu a:hover {
+            color: var(--sr-yellow);
+        }
+
+        .hero {
+            padding: 28px 7%;
+            display: grid;
+            grid-template-columns: 2.1fr 1fr;
+            gap: 22px;
+        }
+
+        .hero-main {
+            min-height: 390px;
+            background:
+                linear-gradient(90deg, rgba(0, 63, 125, 0.94), rgba(0, 63, 125, 0.65)),
+                url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=80");
+            background-size: cover;
+            background-position: center;
+            border-radius: 18px;
+            padding: 44px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 610px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--sr-yellow);
+            color: #111827;
+            font-weight: 900;
+            font-size: 13px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        .hero-main h2 {
+            font-size: 46px;
+            line-height: 1.05;
+            margin-bottom: 16px;
+        }
+
+        .hero-main p {
+            font-size: 17px;
+            line-height: 1.6;
+            opacity: 0.95;
+            margin-bottom: 24px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            padding: 13px 20px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-yellow {
+            background: var(--sr-yellow);
+            color: #111827;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--sr-blue);
+        }
+
+        .hero-side {
+            display: grid;
+            gap: 16px;
+        }
+
+        .side-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .side-card.member {
+            background: linear-gradient(135deg, var(--sr-red), #7f1d1d);
+            color: white;
+        }
+
+        .side-card h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .side-card p {
+            font-size: 14px;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        .small-btn {
+            margin-top: 18px;
+            display: inline-block;
+            background: var(--sr-yellow);
+            color: #111827;
+            padding: 10px 14px;
+            border-radius: 7px;
+            font-weight: 900;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .section {
+            padding: 22px 7%;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 18px;
+            gap: 16px;
+        }
+
+        .section-head h2 {
+            font-size: 26px;
+            color: var(--sr-blue);
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .view-all {
+            color: var(--sr-red);
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 14px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            text-align: center;
+            transition: 0.2s ease;
+            min-height: 190px;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.08);
+            border-color: var(--sr-blue);
+        }
+
+        .category-image {
+            height: 100px;
+            overflow: hidden;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .category-card-content {
+            padding: 14px 12px 18px;
+        }
+
+        .category-card h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .category-card p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.35;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr 1fr;
+            gap: 18px;
+        }
+
+        .promo-card {
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            min-height: 250px;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            display: flex;
+            align-items: end;
+        }
+
+        .promo-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.15), rgba(15, 23, 42, 0.88));
+            z-index: 1;
+        }
+
+        .promo-card.large {
+            background: url("https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=1000&q=80") center/cover;
+        }
+
+        .promo-card.red {
+            background: url("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80") center/cover;
+        }
+
+        .promo-card.yellow {
+            background: url("https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=80") center/cover;
+        }
+
+        .promo-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-label {
+            display: inline-block;
+            padding: 6px 10px;
+            background: var(--sr-yellow);
+            color: #111827;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .promo-card h3 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .promo-card p {
+            font-size: 14px;
+            line-height: 1.5;
+            opacity: 0.96;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: 0.2s ease;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .product-image {
+            height: 170px;
+            background: #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--sr-red);
+            color: white;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 5px 8px;
+            border-radius: 999px;
+            z-index: 2;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-brand {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--sr-blue);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            line-height: 1.35;
+            min-height: 38px;
+            margin-bottom: 10px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--sr-red);
+        }
+
+        .old-price {
+            font-size: 12px;
+            color: var(--muted);
+            text-decoration: line-through;
+        }
+
+        .add-cart {
+            width: 100%;
+            border: none;
+            background: var(--sr-blue);
+            color: white;
+            padding: 10px;
+            border-radius: 7px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .add-cart:hover {
+            background: #002b59;
+        }
+
+        .pizza-banner {
+            margin: 20px 7%;
+            border-radius: 18px;
+            background:
+                linear-gradient(90deg, rgba(200, 16, 46, 0.96), rgba(200, 16, 46, 0.55)),
+                url("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=80");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 44px 34px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 24px;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .pizza-banner h2 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .pizza-banner p {
+            line-height: 1.6;
+            opacity: 0.95;
+            margin-bottom: 18px;
+        }
+
+        .pizza-photo {
+            border-radius: 16px;
+            overflow: hidden;
+            height: 260px;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .pizza-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .service-image {
+            height: 120px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .service-card h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .service-card p {
+            font-size: 13px;
+            line-height: 1.45;
+            color: var(--muted);
+        }
+
+        .membership-section {
+            padding: 30px 7%;
+        }
+
+        .membership-box {
+            background: white;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .membership-info {
+            padding: 36px;
+        }
+
+        .membership-info h2 {
+            font-size: 30px;
+            color: var(--sr-blue);
+            margin-bottom: 12px;
+        }
+
+        .membership-info p {
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .benefit-list {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .check {
+            color: var(--success);
+            font-weight: 900;
+        }
+
+        .membership-card-art {
+            background: linear-gradient(135deg, var(--sr-blue), var(--sr-red));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+        }
+
+        .membership-card {
+            width: 330px;
+            height: 205px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: white;
+            padding: 26px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.28);
+            border-bottom: 8px solid var(--sr-yellow);
+        }
+
+        .membership-card h3 {
+            font-size: 28px;
+            margin-bottom: 34px;
+        }
+
+        .membership-card p {
+            font-size: 13px;
+            opacity: 0.85;
+            margin-bottom: 8px;
+        }
+
+        .membership-card strong {
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+        footer {
+            margin-top: 30px;
+            background: #0f172a;
+            color: white;
+            padding: 34px 7% 18px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 24px;
+        }
+
+        .footer-col h3 {
+            font-size: 16px;
+            margin-bottom: 14px;
+            color: var(--sr-yellow);
+        }
+
+        .footer-col p,
+        .footer-col a {
+            display: block;
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 6px;
+            cursor: pointer;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.12);
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            color: #94a3b8;
+            font-size: 12px;
+            gap: 16px;
+        }
+
+        @media (max-width: 1100px) {
+            .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .services {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .top-strip {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+
+            .main-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .logo {
+                justify-content: center;
+            }
+
+            .search-bar {
+                width: 100%;
+            }
+
+            .header-actions {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero-main {
+                padding: 28px;
+                min-height: auto;
+            }
+
+            .hero-main h2 {
+                font-size: 32px;
+            }
+
+            .category-grid,
+            .products-grid,
+            .promo-grid,
+            .services,
+            .pizza-banner,
+            .membership-box,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pizza-photo {
+                height: 210px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-strip">
+        <span>Membership warehouse shopping made easy</span>
+        <span>Club Hours: 9:00 AM - 9:00 PM</span>
+    </div>
+
+    <header class="main-header">
+        <a href="/" class="logo">
+            <div class="logo-badge">S&R</div>
+            <div class="logo-text">
+                <h1>S&R Shopping</h1>
+                <p>MEMBERSHIP WAREHOUSE</p>
+            </div>
+        </a>
+
+        <form class="search-bar" onsubmit="searchProduct(event)">
+            <select id="categorySelect">
+                <option value="">All Categories</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Prepared Foods">Prepared Foods</option>
+                <option value="Beverages">Beverages</option>
+                <option value="Bread & Bakery">Bread & Bakery</option>
+                <option value="Household">Household</option>
+            </select>
+
+            <input id="searchInput" type="text" placeholder="Search imported goods, groceries, pizza, appliances...">
+
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="header-actions">
+            <a href="/login" class="header-link">Sign In</a>
+            <a href="/signup" class="header-link">Membership</a>
+            <a href="/cart" class="cart-btn">Cart</a>
+        </div>
+    </header>
+
+    <nav class="nav-menu">
+        <a href="/categories">Shop All Categories</a>
+        <a href="/prepared-foods">Prepared Foods</a>
+        <a href="/groceries">Groceries</a>
+        <a href="/beverages">Beverages</a>
+        <a href="/bakery">Bread & Bakery</a>
+        <a href="/household">Household</a>
+        <a href="/health-beauty">Health & Beauty</a>
+        <a href="/services">Locations & Services</a>
+        <a href="/pizza">S&R Pizza</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-main">
+            <div class="hero-content">
+                <div class="hero-badge">MEMBERS-ONLY WAREHOUSE DEALS</div>
+
+                <h2>Big savings on imported goods, groceries, and everyday essentials.</h2>
+
+                <p>
+                    Shop bulk items, premium grocery finds, prepared foods, bakery favorites,
+                    home essentials, and S&R-exclusive offers in one convenient warehouse-style experience.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="/signup" class="btn btn-yellow">Become a Member</a>
+                    <a href="/categories" class="btn btn-white">Start Shopping</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-side">
+            <div class="side-card member">
+                <h3>Renew or Apply for Membership</h3>
+                <p>Access warehouse pricing, premium products, member promos, and exclusive in-club privileges.</p>
+                <a href="/signup" class="small-btn">View Membership</a>
+            </div>
+
+            <div class="side-card">
+                <h3>Find Your Nearest Club</h3>
+                <p>Check available S&R branches, services, club hours, and nearby warehouse locations.</p>
+                <a href="/locations" class="small-btn">Find a Club</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <h2>Shop Popular Categories</h2>
+                <p>Browse warehouse favorites and daily essentials.</p>
+            </div>
+            <a href="/categories" class="view-all">View All →</a>
+        </div>
+
+        <div class="category-grid">
+            <a href="/prepared-foods" class="category-card">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" alt="Prepared foods and pizza">
+                </div>
+                <div class="category-card-content">
+                    <h3>Prepared Foods</h3>
+                    <p>Pizza, meals, deli, ready-to-eat</p>
+                </div>
+            </a>
+
+            <a href="/groceries" class="category-card">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80" alt="Groceries">
+                </div>
+                <div class="category-card-content">
+                    <h3>Groceries</h3>
+                    <p>Pantry, canned goods, snacks</p>
+                </div>
+            </a>
+
+            <a href="/beverages" class="category-card">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=600&q=80" alt="Beverages">
+                </div>
+                <div class="category-card-content">
+                    <h3>Beverages</h3>
+                    <p>Juice, soda, water, coffee</p>
+                </div>
+            </a>
+
+            <a href="/bakery" class="category-card">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Bread and bakery products">
+                </div>
+                <div class="category-card-content">
+                    <h3>Bread & Bakery</h3>
+                    <p>Breads, cakes, pastries</p>
+                </div>
+            </a>
+
+            <a href="/household" class="category-card">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=600&q=80" alt="Household essentials">
+                </div>
+                <div class="category-card-content">
+                    <h3>Household</h3>
+                    <p>Cleaning, paper goods, laundry</p>
+                </div>
+            </a>
+
+            <a href="/health-beauty" class="category-card">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=600&q=80" alt="Health and beauty products">
+                </div>
+                <div class="category-card-content">
+                    <h3>Health & Beauty</h3>
+                    <p>Personal care and wellness</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <h2>Warehouse Deals</h2>
+                <p>Save more on bulk grocery items, prepared meals, and member services.</p>
+            </div>
+            <a href="/promos" class="view-all">See Promos →</a>
+        </div>
+
+        <div class="promo-grid">
+            <div class="promo-card large">
+                <div class="promo-content">
+                    <span class="promo-label">MEMBER VALUE</span>
+                    <h3>Bulk Grocery Savings</h3>
+                    <p>Stock up on imported snacks, pantry goods, beverages, and everyday home essentials.</p>
+                </div>
+            </div>
+
+            <div class="promo-card red">
+                <div class="promo-content">
+                    <span class="promo-label">FOOD SERVICE</span>
+                    <h3>Pizza & Prepared Meals</h3>
+                    <p>Order pizza, fried chicken, pasta, and party trays for family gatherings.</p>
+                </div>
+            </div>
+
+            <div class="promo-card yellow">
+                <div class="promo-content">
+                    <span class="promo-label">SERVICES</span>
+                    <h3>Tire Center & More</h3>
+                    <p>Explore club services such as tire center, wholesale, and member partner benefits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <h2>Featured Member Picks</h2>
+                <p>Popular selections for groceries, beverages, bakery, prepared foods, and household needs.</p>
+            </div>
+            <a href="/products" class="view-all">Shop More →</a>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-tag">Bulk Pack</span>
+                    <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=700&q=80" alt="Premium canned goods assorted pack">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Imported Grocery</div>
+                    <div class="product-name">Premium Canned Goods Assorted Pack</div>
+                    <div class="price-row">
+                        <span class="price">₱899</span>
+                        <span class="old-price">₱999</span>
+                    </div>
+                    <button class="add-cart" onclick="addToCart('Premium Canned Goods Assorted Pack')">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-tag">Member Deal</span>
+                    <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=700&q=80" alt="Fruit juice family bundle">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Beverages</div>
+                    <div class="product-name">Fruit Juice Family Bundle 12-Pack</div>
+                    <div class="price-row">
+                        <span class="price">₱649</span>
+                        <span class="old-price">₱720</span>
+                    </div>
+                    <button class="add-cart" onclick="addToCart('Fruit Juice Family Bundle 12-Pack')">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-tag">Fresh</span>
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80" alt="Soft dinner rolls party tray">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Bakery</div>
+                    <div class="product-name">Soft Dinner Rolls Party Tray</div>
+                    <div class="price-row">
+                        <span class="price">₱329</span>
+                    </div>
+                    <button class="add-cart" onclick="addToCart('Soft Dinner Rolls Party Tray')">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-tag">Hot Pick</span>
+                    <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=700&q=80" alt="Southern-style chicken meal box">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Prepared Foods</div>
+                    <div class="product-name">Southern-Style Chicken Meal Box</div>
+                    <div class="price-row">
+                        <span class="price">₱599</span>
+                    </div>
+                    <button class="add-cart" onclick="addToCart('Southern-Style Chicken Meal Box')">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-tag">Household</span>
+                    <img src="https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=700&q=80" alt="Bathroom tissue mega roll pack">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Home Essentials</div>
+                    <div class="product-name">Bathroom Tissue Mega Roll Pack</div>
+                    <div class="price-row">
+                        <span class="price">₱749</span>
+                        <span class="old-price">₱819</span>
+                    </div>
+                    <button class="add-cart" onclick="addToCart('Bathroom Tissue Mega Roll Pack')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pizza-banner">
+        <div>
+            <h2>S&R New York Style Pizza</h2>
+            <p>
+                Enjoy pizza, pasta, burgers, chicken, and party orders prepared for families,
+                celebrations, and everyday cravings.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/pizza/menu" class="btn btn-yellow">View Pizza Menu</a>
+                <a href="/orders/track" class="btn btn-white">Track Order</a>
+            </div>
+        </div>
+
+        <div class="pizza-photo">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80" alt="S&R New York style pizza">
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <h2>Locations and Services</h2>
+                <p>Useful services for customers and members.</p>
+            </div>
+            <a href="/services" class="view-all">View Services →</a>
+        </div>
+
+        <div class="services">
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="S&R club location">
+                </div>
+                <h3>Find an S&R Club</h3>
+                <p>Locate nearby warehouse clubs and check store details.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80" alt="Wholesale service">
+                </div>
+                <h3>Wholesale</h3>
+                <p>Support bulk buying needs for households and businesses.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=700&q=80" alt="Tire center service">
+                </div>
+                <h3>Tire Center</h3>
+                <p>View tire service information and related appointments.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1604014237800-1c9102c219da?auto=format&fit=crop&w=700&q=80" alt="Partner benefits">
+                </div>
+                <h3>Partner Benefits</h3>
+                <p>Display member partner offers such as fuel and card benefits.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="membership-section">
+        <div class="membership-box">
+            <div class="membership-info">
+                <h2>Your S&R Membership Starts Here</h2>
+
+                <p>
+                    Register, renew, view your card, and access member-exclusive product pricing.
+                </p>
+
+                <div class="benefit-list">
+                    <div class="benefit-item"><span class="check">✓</span> Access to warehouse-style shopping</div>
+                    <div class="benefit-item"><span class="check">✓</span> Imported and premium product selections</div>
+                    <div class="benefit-item"><span class="check">✓</span> Member-only promos and bulk savings</div>
+                    <div class="benefit-item"><span class="check">✓</span> Services, food, and partner benefits</div>
+                </div>
+
+                <a href="/signup" class="btn btn-yellow">Apply for Membership</a>
+            </div>
+
+            <div class="membership-card-art">
+                <div class="membership-card">
+                    <h3>S&R</h3>
+                    <p>MEMBERSHIP CARD</p>
+                    <strong>0000 1234 5678</strong>
+                    <p style="margin-top: 22px;">VALID MEMBER</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>S&R Membership Shopping</h3>
+                <p>
+                    Shop groceries, prepared foods, beverages, bakery products, household essentials,
+                    and member-exclusive warehouse selections.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Shop</h3>
+                <a href="/categories">All Categories</a>
+                <a href="/groceries">Groceries</a>
+                <a href="/prepared-foods">Prepared Foods</a>
+                <a href="/bakery">Bread & Bakery</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Membership</h3>
+                <a href="/membership">Membership Details</a>
+                <a href="/signup">Apply Online</a>
+                <a href="/membership/renew">Renew Membership</a>
+                <a href="/login">Member Login</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Support</h3>
+                <a href="/locations">Find a Club</a>
+                <a href="/contact">Contact Us</a>
+                <a href="/terms">Terms and Conditions</a>
+                <a href="/privacy">Data Privacy Policy</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 S&R Membership Shopping System. All rights reserved.</span>
+            <span>Membership Warehouse Shopping</span>
+        </div>
+    </footer>
+
+    <script>
+        let cartCount = 0;
+
+        function addToCart(productName) {
+            cartCount++;
+            alert(productName + " added to cart.\nCart items: " + cartCount);
+        }
+
+        function searchProduct(event) {
+            event.preventDefault();
+
+            const keyword = document.getElementById("searchInput").value.trim();
+            const category = document.getElementById("categorySelect").value;
+
+            if (keyword === "") {
+                alert("Please enter a product name to search.");
+                return;
+            }
+
+            alert(
+                "Searching for: " + keyword +
+                "\nCategory: " + (category || "All Categories")
+            );
+        }
+    </script>
+
+</body>
+</html>

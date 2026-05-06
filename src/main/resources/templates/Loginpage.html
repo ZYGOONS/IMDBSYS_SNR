@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S&R Membership Shopping | Login</title>
+
+    <style>
+        :root {
+            --sr-red: #c8102e;
+            --sr-blue: #003f7d;
+            --sr-yellow: #ffc72c;
+            --dark: #1f2933;
+            --muted: #64748b;
+            --border: #e5e7eb;
+            --light: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                linear-gradient(120deg, rgba(0, 63, 125, 0.94), rgba(200, 16, 46, 0.88)),
+                radial-gradient(circle at 80% 20%, rgba(255, 199, 44, 0.85), transparent 25%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--dark);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .top-strip {
+            background: var(--sr-blue);
+            color: white;
+            padding: 9px 7%;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header {
+            background: white;
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: inherit;
+        }
+
+        .logo-badge {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--sr-red), #9f1239);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 24px;
+            border-bottom: 6px solid var(--sr-yellow);
+        }
+
+        .logo-text h1 {
+            font-size: 21px;
+            color: var(--sr-blue);
+            line-height: 1;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .home-link {
+            color: var(--sr-blue);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .login-wrapper {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 40px;
+            padding: 50px 7%;
+        }
+
+        .login-left {
+            color: white;
+            max-width: 620px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--sr-yellow);
+            color: #111827;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 900;
+            margin-bottom: 18px;
+        }
+
+        .login-left h2 {
+            font-size: 50px;
+            line-height: 1.05;
+            margin-bottom: 18px;
+        }
+
+        .login-left p {
+            font-size: 17px;
+            line-height: 1.7;
+            opacity: 0.95;
+            margin-bottom: 26px;
+        }
+
+        .feature-list {
+            display: grid;
+            gap: 13px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .check {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--sr-yellow);
+            color: #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 34px;
+            box-shadow: 0 24px 50px rgba(15, 23, 42, 0.22);
+            border: 1px solid rgba(255,255,255,0.4);
+            width: 100%;
+            max-width: 470px;
+            margin-left: auto;
+        }
+
+        .login-card h3 {
+            font-size: 28px;
+            color: var(--sr-blue);
+            margin-bottom: 8px;
+        }
+
+        .subtext {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 26px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 7px;
+        }
+
+        .form-input {
+            width: 100%;
+            height: 48px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 0 14px;
+            font-size: 14px;
+            outline: none;
+            background: var(--light);
+        }
+
+        .form-input:focus {
+            border-color: var(--sr-blue);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 63, 125, 0.12);
+        }
+
+        .password-row {
+            position: relative;
+        }
+
+        .show-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: var(--sr-blue);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 12px 0 22px;
+            gap: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .forgot-link {
+            font-size: 13px;
+            color: var(--sr-red);
+            font-weight: 800;
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 50px;
+            background: var(--sr-red);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .login-btn:hover {
+            background: #a80d25;
+        }
+
+        .no-account-box {
+            margin-top: 24px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--light);
+            text-align: center;
+        }
+
+        .no-account-box h4 {
+            font-size: 17px;
+            color: var(--sr-blue);
+            margin-bottom: 6px;
+        }
+
+        .no-account-box p {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .signup-btn {
+            display: inline-block;
+            background: var(--sr-yellow);
+            color: #111827;
+            padding: 11px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 900;
+            transition: 0.2s;
+        }
+
+        .signup-btn:hover {
+            background: #f2b900;
+        }
+
+        .footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            font-size: 12px;
+            padding: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .login-wrapper {
+                grid-template-columns: 1fr;
+                padding: 35px 6%;
+            }
+
+            .login-left {
+                text-align: center;
+                margin: 0 auto;
+            }
+
+            .login-left h2 {
+                font-size: 36px;
+            }
+
+            .feature-list {
+                max-width: 420px;
+                margin: 0 auto;
+                text-align: left;
+            }
+
+            .login-card {
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .top-strip {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .login-card {
+                padding: 24px;
+            }
+
+            .login-options {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-strip">
+        <span>S&R Membership Shopping</span>
+        <span>Warehouse deals, groceries, prepared foods, and member-exclusive offers</span>
+    </div>
+
+    <header class="header">
+        <a href="/" class="logo">
+            <div class="logo-badge">S&R</div>
+            <div class="logo-text">
+                <h1>S&R Shopping</h1>
+                <p>MEMBERSHIP WAREHOUSE</p>
+            </div>
+        </a>
+
+        <a href="/" class="home-link">← Back to Homepage</a>
+    </header>
+
+    <main class="login-wrapper">
+        <section class="login-left">
+            <span class="badge">MEMBERS-ONLY ACCESS</span>
+
+            <h2>Sign in to your S&R account.</h2>
+
+            <p>
+                Access member-only warehouse deals, manage your membership, view your cart,
+                and continue shopping for groceries, prepared foods, bakery items, household essentials,
+                and S&R Pizza favorites.
+            </p>
+
+            <div class="feature-list">
+                <div class="feature-item">
+                    <span class="check">✓</span>
+                    View member-exclusive promos and bulk savings
+                </div>
+
+                <div class="feature-item">
+                    <span class="check">✓</span>
+                    Manage your membership and renewal details
+                </div>
+
+                <div class="feature-item">
+                    <span class="check">✓</span>
+                    Track shopping cart and order history
+                </div>
+
+                <div class="feature-item">
+                    <span class="check">✓</span>
+                    Access S&R Pizza and prepared food ordering
+                </div>
+            </div>
+        </section>
+
+        <section class="login-card">
+            <h3>Member Login</h3>
+            <p class="subtext">
+                Enter your email or membership number to continue.
+            </p>
+
+            <form onsubmit="loginUser(event)">
+                <div class="form-group">
+                    <label class="form-label" for="username">Email or Membership Number</label>
+                    <input
+                        type="text"
+                        id="username"
+                        class="form-input"
+                        placeholder="Example: member@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+
+                    <div class="password-row">
+                        <input
+                            type="password"
+                            id="password"
+                            class="form-input"
+                            placeholder="Enter your password"
+                            required
+                        >
+                        <button type="button" class="show-btn" onclick="togglePassword()">SHOW</button>
+                    </div>
+                </div>
+
+                <div class="login-options">
+                    <label class="remember">
+                        <input type="checkbox">
+                        Remember me
+                    </label>
+
+                    <a href="#" class="forgot-link" onclick="forgotPassword()">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="login-btn">LOGIN</button>
+            </form>
+
+            <div class="no-account-box">
+                <h4>No account yet?</h4>
+                <p>Create an S&R membership account to start shopping and access member-exclusive offers.</p>
+                <a href="/signup" class="signup-btn">Sign Up</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        © 2026 S&R Membership Shopping System. All rights reserved.
+    </footer>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById("password");
+            const showButton = document.querySelector(".show-btn");
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                showButton.textContent = "HIDE";
+            } else {
+                passwordInput.type = "password";
+                showButton.textContent = "SHOW";
+            }
+        }
+
+        function loginUser(event) {
+            event.preventDefault();
+
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            if (username === "" || password === "") {
+                alert("Please enter your email/membership number and password.");
+                return;
+            }
+
+            alert("Login successful.");
+            window.location.href = "/";
+        }
+
+        function forgotPassword() {
+            alert("Password recovery page will be added soon.");
+        }
+    </script>
+
+</body>
+</html>
